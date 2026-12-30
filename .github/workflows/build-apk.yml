@@ -29,11 +29,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare app icon
+        run: |
+          mkdir -p assets
+          cp file_00000000f2f092a7a68e43a1b7b37fbd.png assets/icon.png
+
       - name: Add Android platform
         run: npx cap add android
 
       - name: Sync Android project
         run: npx cap sync android
+
+      - name: Generate Android icons
+        run: npx --yes @capacitor/assets generate --android
 
       - name: Build APK
         working-directory: android
@@ -46,3 +54,4 @@ jobs:
         with:
           name: Country-Sandbox-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
